@@ -34,6 +34,12 @@ const STATUS_ICON: Record<SignalStatus, typeof Check> = {
 
 const EXAMPLES = ['https://stripe.com', 'hello@nordmail.de', 'github.com', 'temp-mail.org']
 
+// A fast check finishes in tens of milliseconds; printing that as "0.0s" looks broken.
+function formatDuration(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)} ms`
+  return `${(ms / 1000).toFixed(1)}s`
+}
+
 function timeAgo(iso: string): string {
   const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000))
   if (seconds < 60) return `${seconds}s ago`
@@ -164,7 +170,7 @@ export default function Verifier() {
               <Mail size={11} /> No signup, no tracking of what you check
             </span>
             <span>
-              <Timer size={11} /> Live DNS, HTTP and TLS lookups take 1 to 8 seconds
+              <Timer size={11} /> Most checks finish in under a second; a slow host can take up to 8
             </span>
           </div>
 
@@ -294,7 +300,7 @@ export default function Verifier() {
           </div>
           <div className="stat">
             <span>Median time</span>
-            <strong>{stats ? `${(stats.median / 1000).toFixed(1)}s` : '—'}</strong>
+            <strong>{stats ? formatDuration(stats.median) : '—'}</strong>
             <small>time to complete a check</small>
           </div>
         </div>
