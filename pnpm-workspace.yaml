@@ -1,4 +1,7 @@
-pmOnFail: ignore
+# vitest pulls in esbuild, whose postinstall links the platform binary. pnpm blocks
+# build scripts by default, and an ignored esbuild build breaks the test run.
+allowBuilds:
+  esbuild: true
 
 minimumReleaseAgeExclude:
   - '@next/*'

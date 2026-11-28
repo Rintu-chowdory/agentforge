@@ -14,19 +14,7 @@ import {
   XCircle,
 } from 'lucide-react'
 
-export type SignalStatus = 'pass' | 'warn' | 'fail' | 'skip'
-export type Verdict = 'verified' | 'review' | 'failed'
-
-export type VerifyResult = {
-  target: string
-  kind: 'email' | 'url' | 'domain'
-  verdict: Verdict
-  confidence: number | null
-  headline: string
-  summary: string
-  signals: { key: string; label: string; status: SignalStatus; detail: string }[]
-  meta: { checkedAt: string; durationMs: number; host: string | null; finalUrl: string | null }
-}
+import type { SignalStatus, Verdict, VerifyResult } from '@/lib/types'
 
 const STORAGE_KEY = 'vercheck.history.v2'
 const MAX_HISTORY = 12
